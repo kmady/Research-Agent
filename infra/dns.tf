@@ -4,10 +4,8 @@ resource "aws_route53_zone" "main" {
   name    = var.domain_name
   comment = "Sous-domaine de ${var.project}, délégué depuis Bluehost"
 
-  # Recréer la zone changerait ses serveurs de noms et casserait la délégation.
-  lifecycle {
-    prevent_destroy = true
-  }
+  # Ancien garde-fou prevent_destroy retiré : l'infrastructure est démantelée (décembre 2026).
+  # À remettre en cas de redéploiement (recréer la zone change ses serveurs de noms).
 }
 
 # ---------- Certificat HTTPS (ACM) ----------
