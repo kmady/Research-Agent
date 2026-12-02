@@ -12,10 +12,8 @@ resource "aws_ebs_volume" "data" {
     Backup = "daily" # repéré par la politique de snapshots ci-dessous
   }
 
-  # Supprimer ce volume effacerait toutes les données : Terraform refusera.
-  lifecycle {
-    prevent_destroy = true
-  }
+  # Ancien garde-fou prevent_destroy retiré : l'infrastructure est démantelée (décembre 2026).
+  # À remettre en cas de redéploiement : supprimer ce volume efface toutes les données.
 }
 
 resource "aws_volume_attachment" "data" {

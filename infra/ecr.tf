@@ -15,6 +15,9 @@ resource "aws_ecr_repository" "app" {
   # Un tag (le SHA du commit) désigne toujours la même image : impossible de l'écraser.
   image_tag_mutability = "IMMUTABLE"
 
+  # Démantèlement : « terraform destroy » supprime le registre même s'il contient des images.
+  force_delete = true
+
   image_scanning_configuration {
     scan_on_push = true # analyse de vulnérabilités à chaque push
   }
