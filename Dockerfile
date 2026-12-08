@@ -6,7 +6,7 @@
 FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS base
 
 # uv (gestionnaire de paquets) : un étage FROM pour que Dependabot suive aussi sa version.
-FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 # --- Étape de construction : installe les dépendances exactes de uv.lock -------------
 FROM base AS build
