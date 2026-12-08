@@ -3,7 +3,7 @@
 # celui-ci n'embarque ni GPU ni modèle, il orchestre seulement.
 
 # Image de base figée par son empreinte : Dependabot propose une PR à chaque reconstruction.
-FROM python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b AS base
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS base
 
 # uv (gestionnaire de paquets) : un étage FROM pour que Dependabot suive aussi sa version.
 FROM ghcr.io/astral-sh/uv:0.13.9 AS uv
